@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>بَــيْــنَ الــسُّــطُــورِ - الرئيسية</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+       .flying-books{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+        .book-item{
+            position:absolute;bottom:-90px;color:rgba(120, 82, 42, 0.25);
+            animation:flyBook linear infinite;opacity:0;
+        }
+        .book-item svg{width:100%;height:100%;fill:currentColor}
+        .book-item:nth-child(1){width:55px;height:55px;left:8%;animation-duration:14s;animation-delay:0s}
+        .book-item:nth-child(2){width:78px;height:78px;left:22%;animation-duration:18s;animation-delay:2.5s}
+        .book-item:nth-child(3){width:48px;height:48px;left:38%;animation-duration:12s;animation-delay:1s}
+        .book-item:nth-child(4){width:82px;height:82px;left:62%;animation-duration:19s;animation-delay:3.5s}
+        .book-item:nth-child(5){width:52px;height:52px;left:78%;animation-duration:15s;animation-delay:1.8s}
+        .book-item:nth-child(6){width:70px;height:70px;left:90%;animation-duration:17s;animation-delay:4.5s}
+
+        @keyframes flyBook{
+            0%{transform:translateY(0) rotate(-15deg) scale(0.8);opacity:0}
+            20%{opacity:0.85}
+            50%{transform:translateY(-55vh) rotate(12deg) scale(1)}
+            80%{opacity:0.75}
+            100%{transform:translateY(-115vh) rotate(-10deg) scale(1.1);opacity:0}
+        }
+
+*{margin:0;padding:0;box-sizing:border-box}body{background:#f7f3eb;color:#2c2523;font-family:'Cairo',sans-serif;line-height:1.75}
+header{background:#fffdf9;border-bottom:1.5px solid #c5b396;padding:18px 50px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 4px 15px rgba(62,39,35,.05)}
+.logo{font-size:1.75rem;font-weight:900;color:#3e2723;text-decoration:none}nav{display:flex;align-items:center;gap:24px}
+nav a{text-decoration:none;color:#2c2523;font-weight:700;font-size:1rem;transition:.3s}nav a:hover{color:#6d4c41}
+.logout-btn{padding:7px 20px;border:1.5px solid #3e2723;border-radius:20px;color:#3e2723;font-size:.92rem}.logout-btn:hover{background:#3e2723;color:#fffdf9}
+.hero{max-width:1050px;margin:35px auto 10px;padding:0 25px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.hero-text{flex:1}.hero-text h1{font-size:2.3rem;font-weight:900;color:#3e2723;margin-bottom:12px}.hero-text p{font-size:1.1rem;color:#5d4037;margin-bottom:20px}
+.quote-box{background:#fffdf9;border:1px solid #c5b396;border-right:4px solid #3e2723;border-radius:16px;padding:18px 22px;font-size:1.05rem;font-weight:700;box-shadow:0 8px 25px rgba(62,39,35,.05)}
+.slider{position:relative;width:270px;background:#fffdf9;border:2px solid #c5b396;border-radius:22px;padding:18px;text-align:center;box-shadow:0 12px 30px rgba(62,39,35,.09);flex-shrink:0}
+.slide{display:none;width:100%;height:330px;object-fit:cover;border-radius:14px;border:1px solid #c5b396;background:#f7f3eb;animation:fade .6s ease-in-out}.slide.active{display:block}
+@keyframes fade{from{opacity:.3;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.prev,.next{cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:#fffdf9;border:1.5px solid #c5b396;color:#3e2723;font-weight:900;display:flex;align-items:center;justify-content:center;transition:.3s;user-select:none}
+.prev:hover,.next:hover{background:#3e2723;color:#fffdf9}.prev{right:-16px}.next{left:-16px}.dots{margin-top:12px}
+.dot{cursor:pointer;height:8px;width:8px;margin:0 3px;background:#c5b396;border-radius:50%;display:inline-block;transition:.3s}.dot.active{background:#3e2723;width:18px;border-radius:10px}
+.container{max-width:1120px;margin:0 auto;padding:10px 25px 65px}.section-title{font-size:1.75rem;font-weight:900;color:#3e2723;margin:45px 0 25px;padding-bottom:8px;border-bottom:2px solid #c5b396;display:inline-block}
+.books-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}.book-card{background:#fffdf9;border:1.5px solid #c5b396;border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 25px rgba(62,39,35,.05);transition:.3s}
+.book-card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(62,39,35,.12)}.book-cover{width:100%;height:230px;object-fit:cover;border-radius:14px;border:1px solid #c5b396;margin-bottom:16px;background:#f7f3eb}
+.book-card h3{font-size:1.32rem;font-weight:900;color:#3e2723;margin-bottom:4px}.author{font-size:.95rem;color:#6d4c41;font-weight:700;margin-bottom:12px}
+.quote-text{font-size:.96rem;color:#2c2523;background:#f7f3eb;padding:12px 15px;border-radius:12px;border-right:3px solid #c5b396;margin-bottom:20px}
+.read-btn{display:inline-block;text-align:center;padding:10px 25px;background:#3e2723;color:#fffdf9;text-decoration:none;font-weight:700;border-radius:25px;transition:.3s}.read-btn:hover{background:#5d4037}
+footer{background:#fffdf9;border-top:1.5px solid #c5b396;text-align:center;padding:25px;color:#5d4037;font-size:.95rem}footer b{color:#3e2723}
+@media(max-width:780px){header{flex-direction:column;gap:14px;padding:15px 20px}nav{flex-wrap:wrap;justify-content:center;gap:15px}.hero{flex-direction:column;text-align:center}}
+
+</style>
+</head>
+<body>
+<div class="flying-books">
+    <div class="book-item"><svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></div>
+    <div class="book-item"><svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></div>
+    <div class="book-item"><svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></div>
+    <div class="book-item"><svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></div>
+    <div class="book-item"><svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></div>
+    <div class="book-item"><svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></div>
+</div>    
+<header><a href="home.html" class="logo">بَــيْــنَ الــسُّــطُــورِ</a><nav><a href="#psychology">علم النفس</a><a href="#novels">روايات</a><a href="#literature">أدب</a><a href="retaj.html">عن الكاتبة</a><a href="login.html" class="logout-btn">تسجيل الخروج</a></nav></header>
+<section class="hero">
+<div class="hero-text"><h1>مساحتك الهادئة للقراءة واكتشاف الذات</h1><p>اختر كتاباً يلامس روحك، واقرأ ما لم يُكتب بالحبر.</p><div class="quote-box">«في كل صفحةٍ مفتوحة، تختبئ حقيقةٌ تنتظر من يقرأها بقلبه لا بعينيه.»</div></div>
+<div class="slider">
+<img src="النفس.jpg" class="slide active" alt="في النفس"><img src="الذكاء العاطفي.jpg" class="slide" alt="الذكاء العاطفي"><img src="تفسير الاحلام.jpg" class="slide" alt="تفسير الأحلام"><img src="رسائل من تحت الارض.jpg" class="slide" alt="رسائل من تحت الأرض"><img src="الليالي.jpg" class="slide" alt="الليالي البيضاء"><img src="عودة الروح.jpg" class="slide" alt="عودة الروح"><img src="النظرات.jpg" class="slide" alt="النظرات"><img src="طوق حمامة.jpg" class="slide" alt="طوق الحمامة"><img src="رسائل الاحزان.jpg" class="slide" alt="رسائل الأحزان">
+<a class="prev" onclick="move(-1)">&#10094;</a><a class="next" onclick="move(1)">&#10095;</a><div class="dots" id="dots"></div>
+</div>
+</section>
+<div class="container">
+<h2 id="psychology" class="section-title">علم النفس</h2>
+<div class="books-grid">
+<div class="book-card"><div><img src="النفس.jpg" alt="في النفس" class="book-cover"><h3>في النفس</h3><div class="author">أرسطو</div><p class="quote-text">«ليست النفسُ شيئاً منفصلاً عن الجسد، بل هي صورته الحقيقية وعلّة حركته؛ فمن جهل جوهر نفسه، عاش غريباً داخل ذاته.»</p></div><a href="book1.pdf" target="_blank" class="read-btn">اقرأ ما بين السطور</a></div>
+<div class="book-card"><div><img src="الذكاء العاطفي.jpg" alt="الذكاء العاطفي" class="book-cover"><h3>الذكاء العاطفي</h3><div class="author">د. صفاء الأعسر</div><p class="quote-text">«معرفة النفس هي الخطوة الأولى للتحرر من مخاوفنا الخفية، وفهم مشاعرنا هو المفتاح الحقيقي للسلام الداخلي.»</p></div><a href="book2.pdf" target="_blank" class="read-btn">اقرأ ما بين السطور</a></div>
+<div class="book-card"><div><img src="تفسير الاحلام.jpg" alt="تفسير الأحلام" class="book-cover"><h3>تفسير الأحلام</h3><div class="author">سيغموند فرويد</div><p class="quote-text">«الأحلام هي الطريق الملكي لاكتشاف أعماق اللاشعور وما نُخفيه عن أنفسنا في يقظتنا.»</p></div><a href="book3.pdf" target="_blank" class="read-btn">اقرأ ما بين السطور</a></div>
+</div>
+<h2 id="novels" class="section-title">روايات</h2>
+<div class="books-grid">
+<div class="book-card"><div><img src="رسائل من تحت الارض.jpg" alt="رسائل من تحت الأرض" class="book-cover"><h3>رسائل من تحت الأرض</h3><div class="author">فيودور دوستويفسكي</div><p class="quote-text">«إن الوعي المفرط مرضٌ حقيقي؛ فكلما ازداد إدراك الإنسان لتفاصيل الوجود، ازدادت عزلته وعجزه عن التكيّف مع سطحية العالم.»</p></div><a href="book4.pdf" target="_blank" class="read-btn">اقرأ ما بين السطور</a></div>
+<div class="book-card"><div><img src="الليالي.jpg" alt="الليالي البيضاء" class="book-cover"><h3>الليالي البيضاء</h3><div class="author">فيودور دوستويفسكي</div><p class="quote-text">«نحن الحالمون، نصنع من لحظةِ صدقٍ عابرة حياةً كاملة، ثم نعود إلى وحدتنا كأننا لم نلتقِ قط.»</p></div><a href="book5.pdf" target="_blank" class="read-btn">اقرأ ما بين السطور</a></div>
+<div class="book-card"><div><img src="عودة الروح.jpg" alt="عودة الروح" class="book-cover"><h3>عودة الروح</h3><div class="author">توفيق الحكيم</div><p class="quote-text">«في الحب الحقيقي تذوب الأنانية الفردية، وتتوحد القلوب المختلفة حول نبضٍ واحد يبعث الحياة في الأرواح من جديد.»</p></div><a href="book6.pdf" target="_blank" class="read-btn">اقرأ ما بين السطور</a></div>
+</div>
+
+<h2 id="literature" class="section-title">أدب</h2>
+<div class="books-grid">
+<div class="book-card"><div><img src="النظرات.jpg" alt="النظرات" class="book-cover"><h3>النظرات</h3><div class="author">مصطفى لطفي المنفلوطي</div><p class="quote-text">«خلف كلِّ وجهٍ هادئٍ حكايةٌ لم تُروَ، وفي كلِّ دمعةٍ صامتةٍ اعترافٌ لم تجرؤ الشفاه على البوح به.»</p></div><a href="book7.pdf" target="_blank" class="read-btn">اقرأ ما بين السطور</a></div>
+<div class="book-card"><div><img src="طوق حمامة.jpg" alt="طوق الحمامة" class="book-cover"><h3>طوق الحمامة</h3><div class="author">ابن حزم الأندلسي</div><p class="quote-text">«ليس الحبُّ ما نُعلنه، بل تلك الرجفةُ الخفية التي تسكن بين النظرة والسكوت، حيث تُصبح الروحُ أسيرةَ ما لا يُقال.»</p></div><a href="book8.pdf" target="_blank" class="read-btn">اقرأ ما بين السطور</a></div>
+<div class="book-card"><div><img src="رسائل الاحزان.jpg" alt="رسائل الأحزان" class="book-cover"><h3>رسائل الأحزان</h3><div class="author">مصطفى صادق الرافعي</div><p class="quote-text">«إنما الحزنُ العظيم هو الذي يُعلّم القلب كيف يرى في الأشياء ما لا تراه العيون السعيدة.»</p></div><a href="book9.pdf" target="_blank" class="read-btn">اقرأ ما بين السطور</a></div>
+</div>
+</div>
+
+<footer>جميع الحقوق محفوظة © 2026 — <b>بَــيْــنَ الــسُّــطُــورِ</b> | إعداد: <b>ريتاج نبيل</b></footer>
+<script>
+let i=0;const slides=document.querySelectorAll('.slide'),dotsBox=document.getElementById('dots');
+slides.forEach((_,idx)=>{const d=document.createElement('span');d.className=idx===0?'dot active':'dot';d.onclick=()=>{i=idx;show()};dotsBox.appendChild(d)});
+const dots=document.querySelectorAll('.dot');
+function show(){if(i>=slides.length)i=0;if(i<0)i=slides.length-1;slides.forEach(s=>s.classList.remove('active'));dots.forEach(d=>d.classList.remove('active'));slides[i].classList.add('active');dots[i].classList.add('active')}
+function move(n){i+=n;show()}setInterval(()=>{move(1)},3000);
+</script>
+</body>
+</html>
